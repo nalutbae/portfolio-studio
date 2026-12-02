@@ -1,0 +1,128 @@
+{
+  "format": "portfolio-studio/document@1",
+  "name": "샘플 · 프로덕트 디자이너 윤서아",
+  "template": "bento-cards",
+  "schema": "portfolio@1",
+  "data": {
+    "name": "윤서아",
+    "name_en": "Seoa Yoon",
+    "role": "Product Designer · UX/UI",
+    "headline": "복잡한 흐름을\n**세 번의 탭**으로 줄이는 디자이너",
+    "tagline": "여행·금융 서비스에서 리서치부터 디자인 시스템까지,\n사용자가 길을 잃지 않는 제품을 설계합니다.",
+    "avatar": "samples/assets/designer-avatar.svg",
+    "doc_label": "Portfolio 2026",
+    "accent": "",
+    "email": "seoa.yoon@example.com",
+    "phone": "",
+    "website": "https://seoa.example.com",
+    "location": "서울 · 리모트 가능",
+    "links": [
+      { "label": "Behance", "url": "https://example.com/behance/seoa" },
+      { "label": "Dribbble", "url": "https://example.com/dribbble/seoa" }
+    ],
+    "about_title": "보기 좋은 화면보다, 쉬운 다음 단계",
+    "about": "7년 동안 여행 예약과 모바일 뱅킹처럼 **단계가 많고 실수가 비싼 서비스**를 디자인했습니다. 사용자 인터뷰와 데이터로 막히는 지점을 찾고, 디자인 시스템으로 팀 전체가 같은 품질을 유지하도록 만드는 것을 좋아합니다.",
+    "stats": [
+      { "value": "7년", "label": "프로덕트 디자인" },
+      { "value": "12", "label": "출시 제품" },
+      { "value": "+18%", "label": "예약 전환율 개선" },
+      { "value": "240", "label": "디자인 시스템 컴포넌트" }
+    ],
+    "experience": [
+      { "period": "2021.05 – 현재", "company": "루프트래블", "role": "Lead Product Designer", "summary": "예약 경험 스쿼드 리드. 예약 플로우 리디자인과 디자인 시스템 '결'을 이끌었습니다." },
+      { "period": "2018.07 – 2021.04", "company": "온새미뱅크", "role": "Product Designer", "summary": "모바일 뱅킹 송금·계좌 화면과 시니어 모드 접근성 개선을 담당했습니다." },
+      { "period": "2017.02 – 2018.06", "company": "스튜디오 하늘색", "role": "UI · Brand Designer", "summary": "브랜딩 에이전시에서 F&B 브랜드 아이덴티티와 웹사이트를 디자인했습니다." }
+    ],
+    "skills": [
+      { "title": "UX Research", "items": "사용자 인터뷰 · 사용성 테스트\n저니맵 · 정보 구조\n퍼널 데이터 분석" },
+      { "title": "UI Design", "items": "Figma · 프로토타이핑\n모션 · 마이크로 인터랙션\n접근성 (WCAG 2.2)" },
+      { "title": "Design System", "items": "디자인 토큰 · 컴포넌트 설계\n문서화 · 거버넌스\n개발 협업 (Storybook)" },
+      { "title": "Collaboration", "items": "PM · 개발 협업\n워크숍 퍼실리테이션\n주니어 멘토링" }
+    ],
+    "projects": [
+      {
+        "title": "여행 예약 플로우 리디자인",
+        "subtitle": "7단계 예약 과정을 3단계로",
+        "category": "Case Study · Mobile",
+        "period": "2023.02 – 2023.08",
+        "role": "리드 디자이너 · PM 1, 개발 6",
+        "image": "samples/assets/des-travel.svg",
+        "url": "https://seoa.example.com/travel",
+        "summary": "“고민은 줄이고, 확신은 빠르게.”",
+        "description": "예약 퍼널의 이탈이 **날짜·인원 선택과 옵션 비교 단계**에 몰려 있다는 것을 인터뷰와 데이터로 확인했습니다. 검색 단계에서 조건을 한 번에 받고, 비교 화면에 핵심 정보만 남기고, 결제 직전 요약 화면을 만들어 7단계를 3단계로 줄였습니다.",
+        "metrics": [
+          { "value": "+18%", "label": "예약 전환율" },
+          { "value": "−42%", "label": "결제 단계 이탈" },
+          { "value": "4.8", "label": "앱 평점" }
+        ],
+        "highlights": "사용자 인터뷰 16회 · 사용성 테스트 3라운드\nA/B 테스트로 단계별 효과 검증\n취소 정책을 결제 전에 명확하게",
+        "tags": "UX Research, Figma, Prototyping, A/B Test"
+      },
+      {
+        "title": "디자인 시스템 ‘결’",
+        "subtitle": "3개 플랫폼이 같은 언어로 말하도록",
+        "category": "Design System",
+        "period": "2022.01 – 현재",
+        "role": "디자인 시스템 오너",
+        "image": "samples/assets/des-system.svg",
+        "url": "",
+        "summary": "“컴포넌트가 아니라 결정을 공유한다.”",
+        "description": "앱·웹·파트너 어드민의 버튼만 30종이 넘었습니다. **디자인 토큰과 컴포넌트 원칙**을 정의하고 개발팀과 함께 코드 컴포넌트까지 연결해, 새 화면을 만들 때 디자인과 개발이 같은 이름으로 이야기하도록 만들었습니다.",
+        "metrics": [
+          { "value": "240", "label": "컴포넌트" },
+          { "value": "3", "label": "플랫폼 적용" },
+          { "value": "−35%", "label": "디자인 QA 시간" }
+        ],
+        "highlights": "컬러 · 타이포 · 간격 토큰 체계 수립\nFigma 라이브러리와 Storybook 동기화\n월간 디자인 시스템 리뷰 운영",
+        "tags": "Design Tokens, Figma, Storybook, Documentation"
+      },
+      {
+        "title": "시니어 친화 뱅킹",
+        "subtitle": "큰 글씨 모드와 쉬운 송금",
+        "category": "Accessibility",
+        "period": "2020.03 – 2020.11",
+        "role": "프로덕트 디자이너",
+        "image": "samples/assets/des-bank.svg",
+        "url": "",
+        "summary": "“누구에게나 같은 속도로.”",
+        "description": "60대 이상 고객의 송금 실패율이 평균의 3배였습니다. 고객센터 통화 기록과 현장 인터뷰를 바탕으로 **큰 글씨·고대비 모드와 금액 버튼 송금**을 설계했고, 화면 낭독기 테스트로 접근성 기준을 맞췄습니다.",
+        "metrics": [
+          { "value": "2.1배", "label": "60대+ 월 사용자" },
+          { "value": "−58%", "label": "송금 실패율" }
+        ],
+        "highlights": "현장 인터뷰 · 고객센터 통화 분석\n화면 낭독기 · 고대비 테스트\n자주 보내는 금액 버튼",
+        "tags": "Accessibility, Mobile, Research"
+      },
+      {
+        "title": "모래시계 커피 브랜딩",
+        "subtitle": "동네 로스터리의 첫 브랜드 아이덴티티",
+        "category": "Brand Identity",
+        "period": "2017.09 – 2017.12",
+        "role": "브랜드 디자이너",
+        "image": "samples/assets/des-brand.svg",
+        "url": "",
+        "summary": "“천천히 내리는 한 잔.”",
+        "description": "핸드드립 로스터리의 느린 속도를 **모래시계 심볼**로 표현했습니다. 로고, 컬러, 패키지, 매장 사인까지 하나의 톤으로 정리해 개업 후 SNS 언급과 원두 판매로 이어졌습니다.",
+        "metrics": [
+          { "value": "3.4배", "label": "원두 온라인 판매" }
+        ],
+        "highlights": "심볼 · 워드마크 · 컬러 시스템\n컵 · 원두 패키지 · 매장 사인\n브랜드 가이드 문서",
+        "tags": "Branding, Packaging, Illustrator"
+      }
+    ],
+    "education": [
+      { "period": "2012 – 2016", "title": "한빛예술대학교 시각디자인과", "detail": "학사" },
+      { "period": "2022", "title": "올해의 모바일 UX 디자인상", "detail": "여행 예약 플로우 리디자인" },
+      { "period": "2019", "title": "UX 리서치 심화 과정 수료", "detail": "정성 · 정량 리서치 설계" }
+    ],
+    "values": [
+      { "title": "사용자의 말보다 행동을 본다", "detail": "인터뷰와 데이터를 함께 봐야 진짜 문제가 보입니다." },
+      { "title": "예쁜 것보다 쉬운 것", "detail": "다음에 무엇을 할지 바로 알 수 있는 화면을 만듭니다." },
+      { "title": "시스템으로 품질을 지킨다", "detail": "좋은 결정은 한 번 하고, 컴포넌트로 공유합니다." },
+      { "title": "개발자와 같은 테이블에서", "detail": "구현 가능성은 처음부터 함께 검토합니다." }
+    ],
+    "closing_title": "사용자가 길을 잃지 않는 제품을 함께 만들어요",
+    "closing_message": "복잡한 서비스를 단순하게 만드는 일에 관심 있는 팀이라면 언제든 연락 주세요.",
+    "copyright": "© 2026 윤서아 · 샘플 데이터 (가상 인물)"
+  }
+}

@@ -1,0 +1,13 @@
+/* Portfolio Studio 기본 폰트 — 템플릿에서 <link rel="stylesheet" href="fonts/fonts.css"> 로 사용
+   Pretendard (SIL OFL 1.1) · JetBrains Mono (SIL OFL 1.1) — 자세한 내용은 fonts/FONTS.md
+   정적(static) 폰트를 쓰는 이유: 가변 폰트는 Chrome PDF에서 Type3로 변환돼 용량이 커짐 */
+@font-face { font-family: "Pretendard"; src: url("Pretendard-Regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Pretendard"; src: url("Pretendard-Medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Pretendard"; src: url("Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Pretendard"; src: url("Pretendard-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Pretendard"; src: url("Pretendard-ExtraBold.woff2") format("woff2"); font-weight: 800 900; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono-200.woff2") format("woff2"); font-weight: 100 300; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono-600.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono-700.woff2") format("woff2"); font-weight: 700 800; font-display: block; }

@@ -1,0 +1,12 @@
+{
+  "id": "swiss-grid",
+  "name": "스위스 그리드",
+  "description": "흰 바탕 · 큰 타이포 · 레드 포인트. 왼쪽 레일에 번호와 라벨, 오른쪽에 본문을 두는 정갈한 그리드형 포트폴리오.",
+  "author": "Portfolio Studio",
+  "version": "1.0.0",
+  "schema": "portfolio@1",
+  "tags": ["라이트", "타이포", "마케팅", "범용"],
+  "accent": "#e8392b",
+  "showcase": "marketer",
+  "html": "template.html"
+}

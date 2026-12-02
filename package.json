@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "템플릿 기반 포트폴리오 · 이력서 제작 웹앱 — 빌드 없는 정적 사이트 (브라우저 저장 · 인쇄로 PDF)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/",
+    "art": "node scripts/gen-sample-art.mjs",
+    "thumbs": "node scripts/thumbs.mjs",
+    "render": "node scripts/render.mjs"
+  }
+}

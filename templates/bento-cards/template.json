@@ -1,0 +1,12 @@
+{
+  "id": "bento-cards",
+  "name": "벤토 카드",
+  "description": "둥근 카드를 격자로 배치한 모던 포트폴리오. 파스텔 숫자 타일과 인디고 포인트로 케이스 스터디를 경쾌하게 보여 줍니다.",
+  "author": "Portfolio Studio",
+  "version": "1.0.0",
+  "schema": "portfolio@1",
+  "tags": ["카드", "파스텔", "디자인", "범용"],
+  "accent": "#4f46e5",
+  "showcase": "designer",
+  "html": "template.html"
+}

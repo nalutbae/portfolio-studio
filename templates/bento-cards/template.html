@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>{{name}} — {{doc_label|Portfolio}}</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --accent: {{accent|#4f46e5}};
+    --bg: #eceef2; --card: #ffffff; --ink: #16171b; --ink-2: #34363d; --mute: #6c707b; --line: #e2e4ea;
+    --mint: #d6efe1; --lilac: #e4e0fb; --peach: #fde2d2; --sky: #d9e7fb; --lemon: #f7edc4;
+    --r: 4mm; --gap: 3mm;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "JetBrains Mono", "Pretendard", Consolas, monospace;
+  }
+  body { font-family: var(--sans); color: var(--ink); font-size: 8.4pt; line-height: 1.58; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; counter-reset: pg; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+  ul { list-style: none; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--bg); break-after: page; counter-increment: pg; }
+  .page:last-child { break-after: auto; }
+
+  .hd { position: absolute; top: 7mm; left: 10mm; right: 10mm; display: flex; justify-content: space-between; }
+  .pill { display: inline-flex; align-items: center; gap: 1.6mm; height: 5.6mm; padding: 0 3mm; border-radius: 99px; background: var(--card); font: 600 5.8pt/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+  .pill i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--accent); }
+  .pill.ac { background: var(--accent); color: #fff; }
+  .pn::after { content: " · " counter(pg, decimal-leading-zero); }
+
+  .g { position: absolute; top: 16mm; left: 10mm; right: 10mm; bottom: 10mm; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
+  .span { grid-column: 1 / -1; }
+  .c { background: var(--card); border-radius: var(--r); padding: 4.6mm 5mm; position: relative; overflow: hidden; min-height: 0; }
+  .c.mint { background: var(--mint); } .c.lilac { background: var(--lilac); } .c.peach { background: var(--peach); }
+  .c.sky { background: var(--sky); } .c.lemon { background: var(--lemon); }
+  .c.ink { background: var(--ink); color: #fff; }
+  .c.ac { background: var(--accent); color: #fff; }
+  .c.im { padding: 0; background: #dfe1e6; }
+  .c.im > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .c.im .pill { position: absolute; z-index: 2; }
+  .c.col { display: flex; flex-direction: column; }
+  .push { margin-top: auto; }
+  .auto { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap); }
+
+  .lbl { display: flex; align-items: center; gap: 1.6mm; font: 600 5.8pt/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .lbl::before { content: ""; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--accent); flex: none; }
+  .ink .lbl, .ac .lbl { color: rgba(255,255,255,.72); }
+  .ac .lbl::before { background: #fff; }
+  h2 { font-size: 19pt; line-height: 1.22; letter-spacing: -0.045em; font-weight: 800; }
+  h3 { font-size: 13pt; line-height: 1.25; letter-spacing: -0.035em; font-weight: 800; margin-top: 2mm; }
+  .sub { font-size: 8.6pt; color: var(--mute); margin-top: .6mm; }
+  .meta { font: 500 6pt/1.55 var(--mono); letter-spacing: .03em; color: var(--mute); }
+  .tag { font-size: 9.4pt; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; margin-top: 2.4mm; }
+  .desc { font-size: 8.2pt; line-height: 1.72; color: var(--ink-2); margin-top: 2mm; }
+  .desc strong { color: var(--ink); }
+  .pts li { position: relative; padding-left: 3.6mm; font-size: 7.7pt; line-height: 1.55; color: var(--ink-2); margin-top: 1.4mm; }
+  .pts li::before { content: ""; position: absolute; left: .2mm; top: 1.5mm; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; margin-top: 2.6mm; }
+  .chips span { font: 500 5.9pt/1 var(--mono); padding: 1.3mm 2.2mm; border-radius: 99px; background: var(--bg); color: var(--ink-2); }
+
+  .tiles > div { border-radius: var(--r); padding: 3.4mm 3.8mm; display: flex; flex-direction: column; justify-content: space-between; background: var(--mint); min-height: 0; }
+  .tiles > div:nth-child(4n+2) { background: var(--peach); } .tiles > div:nth-child(4n+3) { background: var(--sky); } .tiles > div:nth-child(4n+4) { background: var(--lemon); }
+  .tiles b { font-size: 21pt; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+  .tiles span { font: 500 5.7pt/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-top: 2mm; }
+
+  .sh { display: flex; gap: 4mm; align-items: center; }
+  .sh .num { flex: none; width: 15mm; height: 15mm; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font: 700 12pt/1 var(--mono); letter-spacing: -0.04em; }
+  .sh h2 { margin-top: 1.2mm; }
+
+  /* cover */
+  .cv-name { font-size: 60pt; font-weight: 800; letter-spacing: -0.065em; line-height: 1.05; margin-top: 5mm; }
+  .cv-en { font: 500 7.6pt/1 var(--mono); letter-spacing: .4em; text-transform: uppercase; color: var(--mute); margin-top: 2mm; }
+  .cv-head { font-size: 17pt; font-weight: 800; line-height: 1.36; letter-spacing: -0.045em; }
+  .cv-head strong { color: var(--accent); font-weight: 800; }
+  .cv-sub { font-size: 8.2pt; line-height: 1.7; color: var(--ink-2); margin-top: 3mm; }
+  .cv-av .disc { position: absolute; left: 50%; bottom: -16mm; width: 92mm; height: 92mm; border-radius: 50%; transform: translateX(-50%); background: color-mix(in srgb, var(--accent) 16%, var(--lilac)); }
+  .cv-av img { position: absolute; left: 50%; bottom: 4mm; width: 66mm; height: 92mm; object-fit: contain; object-position: 50% 100%; transform: translateX(-50%); }
+  .works > div:nth-child(n+4) { display: none; }
+  .works .pill { left: 3mm; bottom: 3mm; max-width: calc(100% - 6mm); overflow: hidden; text-overflow: ellipsis; }
+  .cv-contact { display: flex; gap: 6mm; align-items: center; }
+  .cv-contact div { flex: 1; min-width: 0; }
+  .cv-contact span { display: block; font: 500 5.4pt/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #9a9da6; }
+  .cv-contact p { font-size: 8pt; font-weight: 700; margin-top: 1.6mm; overflow-wrap: anywhere; }
+
+  /* profile */
+  .lead { font-size: 9.2pt; line-height: 1.78; color: var(--ink-2); margin-top: 3mm; }
+  .lead strong { color: var(--ink); background: color-mix(in srgb, var(--accent) 14%, transparent); padding: 0 .6mm; border-radius: .8mm; }
+  .links { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 3.4mm; }
+  .links a { font: 600 6pt/1 var(--mono); padding: 1.5mm 2.6mm; border-radius: 99px; background: var(--bg); }
+  .links a b { color: var(--accent); margin-right: 1.4mm; }
+  .tl { margin-top: 2.6mm; }
+  .tl li { position: relative; display: grid; grid-template-columns: 27mm 1fr; padding: 2.8mm 0 2.8mm 5mm; border-bottom: .4pt solid var(--line); }
+  .tl li:last-child { border-bottom: none; }
+  .tl li::before { content: ""; position: absolute; left: .4mm; top: 4.2mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: #c9ccd4; }
+  .tl li:first-child::before { background: var(--accent); box-shadow: 0 0 0 1mm color-mix(in srgb, var(--accent) 22%, transparent); }
+  .tl .when { font: 600 6.1pt/1.7 var(--mono); color: var(--mute); }
+  .tl b { font-size: 9.4pt; font-weight: 800; letter-spacing: -0.02em; }
+  .tl em { display: block; font-style: normal; font: 500 6pt/1.4 var(--mono); color: var(--accent); margin-top: .4mm; }
+  .tl p { font-size: 7.5pt; line-height: 1.55; color: var(--ink-2); margin-top: 1mm; }
+  .comp { counter-increment: c; }
+  .comp:nth-child(4n+1) { background: var(--mint); } .comp:nth-child(4n+2) { background: var(--sky); } .comp:nth-child(4n+3) { background: var(--lemon); } .comp:nth-child(4n+4) { background: var(--peach); }
+  .comp .k { width: 6.4mm; height: 6.4mm; border-radius: 50%; background: rgba(255,255,255,.8); display: flex; align-items: center; justify-content: center; font: 700 6.2pt/1 var(--mono); }
+  .comp .k::before { content: counter(c, upper-alpha); }
+  .comp h4 { font-size: 9pt; letter-spacing: -0.02em; line-height: 1.3; margin-top: 2.4mm; }
+  .comp ul { margin-top: 2mm; }
+  .comp li { font-size: 7.1pt; line-height: 1.45; color: var(--ink-2); padding: .9mm 0; border-top: .4pt solid rgba(0,0,0,.08); }
+
+  /* project — 내용이 없는 칸은 옆 카드가 채움 */
+  .pj .g { grid-template-rows: 22mm 104mm 1fr auto; }
+  .pj:not(:has(.c.im)) .g { grid-template-rows: 22mm 1fr auto; }
+  .pj .text { grid-column: 1 / 9; }
+  .pj .tiles { grid-column: 9 / 13; display: grid; grid-auto-rows: minmax(0, 1fr); gap: var(--gap); }
+  .pj:not(:has(.tiles)) .text { grid-column: 1 / -1; }
+  .pj .hl { grid-column: 1 / 8; }
+  .pj .tg { grid-column: 8 / 13; }
+  .pj:not(:has(.tg)) .hl, .pj:not(:has(.hl)) .tg { grid-column: 1 / -1; }
+
+  /* closing */
+  .ink .lead { color: #c3c6ce; }
+  .ink .lead strong { color: #fff; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .prin { counter-increment: v; }
+  .prin::before { content: counter(v, decimal-leading-zero); font: 700 6pt/1 var(--mono); color: var(--accent); }
+  .prin b { display: block; font-size: 8.8pt; line-height: 1.4; letter-spacing: -0.02em; margin-top: 1.6mm; }
+  .prin p { font-size: 7pt; line-height: 1.5; color: var(--mute); margin-top: 1mm; }
+  .edu li { display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; padding: 2.4mm 0; border-bottom: .4pt solid rgba(0,0,0,.08); font-size: 8pt; line-height: 1.45; }
+  .edu li:last-child { border-bottom: none; }
+  .edu span { font: 600 6pt/1.7 var(--mono); color: var(--ink-2); }
+  .edu em { display: block; font-style: normal; font-size: 7pt; color: var(--mute); }
+  .contact { display: grid; grid-template-columns: 1fr 72mm; gap: 6mm; align-items: end; }
+  .contact .mail { display: block; font-size: 17pt; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-top: 3mm; overflow-wrap: anywhere; }
+  .contact .msg { font-size: 7.2pt; line-height: 1.55; color: rgba(255,255,255,.82); margin-top: 1.6mm; }
+  .contact li { display: flex; gap: 3mm; font-size: 7.2pt; padding: .9mm 0; border-top: .4pt solid rgba(255,255,255,.25); }
+  .contact li span { font: 500 5.5pt/2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.7); width: 17mm; flex: none; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="page">
+  <div class="hd"><span class="pill"><i></i>{{doc_label|Portfolio}}</span><span class="pill">{{location|Selected Works}}</span></div>
+  <div class="g" style="grid-template-rows:124mm 30mm 1fr 27mm">
+    <div class="c col" style="grid-column:1/8;padding:6mm 6.4mm">
+      <span class="pill ac" style="align-self:flex-start">{{role}}</span>
+      <h1 class="cv-name">{{name}}</h1>
+      {{#name_en}}<p class="cv-en">{{name_en}}</p>{{/name_en}}
+      <div class="push"><p class="cv-head">{{headline}}</p><p class="cv-sub">{{tagline}}</p></div>
+    </div>
+    <div class="c lilac cv-av" style="grid-column:8/13">
+      <p class="lbl">Hello</p>
+      <span class="disc"></span>
+      {{#avatar}}<img src="{{avatar}}" alt="{{name}}">{{/avatar}}
+    </div>
+    <div class="span auto tiles">{{#stats}}<div><b>{{value}}</b><span>{{label}}</span></div>{{/stats}}</div>
+    <div class="span auto works">{{#projects}}{{#image}}<div class="c im"><img src="{{image}}" alt=""><span class="pill">{{@num}} · {{title}}</span></div>{{/image}}{{/projects}}</div>
+    <div class="c ink cv-contact span">
+      {{#email}}<div><span>Email</span><p>{{email}}</p></div>{{/email}}
+      {{#website}}<div><span>Website</span><p>{{website_label}}</p></div>{{/website}}
+      {{#links}}{{#@first}}<div><span>{{label}}</span><p>{{url_label}}</p></div>{{/@first}}{{/links}}
+      {{#phone}}<div><span>Phone</span><p>{{phone}}</p></div>{{/phone}}
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page">
+  <div class="hd"><span class="pill"><i></i>{{name}} · {{doc_label|Portfolio}}</span><span class="pill pn">Profile</span></div>
+  <div class="g" style="grid-template-rows:auto 1fr auto;counter-reset:c">
+    <div class="c span" style="padding:6mm 6.4mm">
+      <p class="lbl">Profile</p>
+      <h2 style="margin-top:2.4mm">{{about_title|소개}}</h2>
+      <p class="lead">{{about}}</p>
+      {{#links}}{{#@first}}<div class="links">{{/@first}}<a href="{{url}}"><b>{{label}}</b>{{url_label}}</a>{{#@last}}</div>{{/@last}}{{/links}}
+    </div>
+    <div class="c" style="grid-column:1/8">
+      <p class="lbl">Experience</p>
+      <ul class="tl">{{#experience}}<li><span class="when">{{period}}</span><div><b>{{company}}</b><em>{{role}}</em><p>{{summary}}</p></div></li>{{/experience}}</ul>
+    </div>
+    <div class="tiles" style="grid-column:8/13;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:var(--gap)">{{#stats}}<div><b>{{value}}</b><span>{{label}}</span></div>{{/stats}}</div>
+    <div class="span auto">{{#skills}}<div class="c comp"><span class="k"></span><h4>{{title}}</h4><ul>{{#items}}<li>{{.}}</li>{{/items}}</ul></div>{{/skills}}</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+{{#projects}}
+<section class="page pj">
+  <div class="hd"><span class="pill"><i></i>{{name}} · {{doc_label|Portfolio}}</span><span class="pill pn">{{category|Project}}</span></div>
+  <div class="g">
+    <div class="span sh"><span class="num">{{@num}}</span><div><p class="lbl">{{category|Project}}</p><h2>{{title}}</h2></div></div>
+    {{#image}}<div class="c im span"><img src="{{image}}" alt="{{title}}">{{#url}}<span class="pill" style="left:3.4mm;bottom:3.4mm">{{url_label}} ↗</span>{{/url}}{{#period}}<span class="pill ac" style="left:3.4mm;top:3.4mm">{{period}}</span>{{/period}}</div>{{/image}}
+    <div class="c col text">
+      <p class="lbl">{{role|Project}}</p>
+      {{#subtitle}}<h3>{{subtitle}}</h3>{{/subtitle}}
+      {{#summary}}<p class="tag">{{summary}}</p>{{/summary}}
+      <p class="desc">{{description}}</p>
+    </div>
+    {{#metrics}}{{#@first}}<div class="tiles">{{/@first}}<div><b>{{value}}</b><span>{{label}}</span></div>{{#@last}}</div>{{/@last}}{{/metrics}}
+    {{#highlights}}{{#@first}}<div class="c hl"><p class="lbl">Highlights</p><ul class="pts">{{/@first}}<li>{{.}}</li>{{#@last}}</ul></div>{{/@last}}{{/highlights}}
+    {{#tags}}{{#@first}}<div class="c sky tg"><p class="lbl">Stack · Tags</p><p class="chips">{{/@first}}<span>{{.}}</span>{{#@last}}</p></div>{{/@last}}{{/tags}}
+  </div>
+</section>
+{{/projects}}
+
+<!-- CLOSING -->
+<section class="page">
+  <div class="hd"><span class="pill"><i></i>{{name}} · {{doc_label|Portfolio}}</span><span class="pill pn">Contact</span></div>
+  <div class="g" style="grid-template-rows:auto auto 1fr 40mm;counter-reset:v">
+    <div class="c ink span" style="padding:6mm 6.4mm">
+      <p class="lbl">Thank you</p>
+      <h2 style="margin-top:3mm">{{closing_title|감사합니다}}</h2>
+      <p class="lead" style="font-size:8.8pt">{{closing_message}}</p>
+    </div>
+    <div class="span auto">{{#values}}<div class="c prin"><b>{{title}}</b><p>{{detail}}</p></div>{{/values}}</div>
+    <div class="c lemon" style="grid-column:1/8">
+      <p class="lbl">Education · Awards</p>
+      <ul class="edu" style="margin-top:2.4mm">{{#education}}<li><span>{{period}}</span><p><b>{{title}}</b>{{#detail}}<em>{{detail}}</em>{{/detail}}</p></li>{{/education}}</ul>
+    </div>
+    <div class="c lilac cv-av" style="grid-column:8/13"><p class="lbl">{{role}}</p><span class="disc"></span>{{#avatar}}<img src="{{avatar}}" alt="" style="width:52mm">{{/avatar}}</div>
+    <div class="c ac contact span" style="padding:5mm 6mm">
+      <div><p class="lbl">Contact</p>{{#email}}<a class="mail" href="mailto:{{email}}">{{email}}</a>{{/email}}<p class="msg">{{copyright}}</p></div>
+      <ul>
+        {{#website}}<li><span>Web</span><a href="{{website}}">{{website_label}}</a></li>{{/website}}
+        {{#links}}<li><span>{{label}}</span><a href="{{url}}">{{url_label}}</a></li>{{/links}}
+        {{#phone}}<li><span>Phone</span>{{phone}}</li>{{/phone}}
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

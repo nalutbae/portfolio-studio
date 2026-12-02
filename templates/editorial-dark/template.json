@@ -1,0 +1,12 @@
+{
+  "id": "editorial-dark",
+  "name": "에디토리얼 다크",
+  "description": "어두운 표지와 오렌지 포인트, 브라우저 프레임 속 대표 이미지. 프로젝트마다 한 페이지씩 크게 보여 주는 매거진형 포트폴리오.",
+  "author": "Portfolio Studio",
+  "version": "1.0.0",
+  "schema": "portfolio@1",
+  "tags": ["다크", "매거진", "개발", "범용"],
+  "accent": "#ee5a1f",
+  "showcase": "developer",
+  "html": "template.html"
+}

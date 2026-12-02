@@ -1,0 +1,108 @@
+{
+  "id": "portfolio@1",
+  "name": "포트폴리오 (표준)",
+  "description": "개발 · 디자인 · 마케팅 · 기획 등 직군에 관계없이 쓰는 표준 포트폴리오 필드. 이 스키마를 쓰는 템플릿끼리는 같은 문서를 디자인만 바꿔 볼 수 있습니다.",
+  "groups": [
+    {
+      "title": "기본 정보",
+      "fields": [
+        { "key": "name", "label": "이름", "type": "text", "placeholder": "홍길동" },
+        { "key": "name_en", "label": "영문 이름", "type": "text", "placeholder": "Gildong Hong" },
+        { "key": "role", "label": "직함 · 포지션", "type": "text", "placeholder": "Product Designer" },
+        { "key": "headline", "label": "헤드라인", "type": "richtext", "hint": "표지의 큰 문장. **강조**로 감싼 부분은 강조 색으로 표시됩니다.", "placeholder": "복잡한 문제를 **단순한 경험**으로 바꿉니다." },
+        { "key": "tagline", "label": "한 줄 소개", "type": "richtext", "placeholder": "7년 차 프로덕트 디자이너" },
+        { "key": "avatar", "label": "프로필 이미지", "type": "image", "hint": "정사각형에 가까운 이미지를 권장합니다. 배경을 지운 PNG면 더 잘 어울립니다." },
+        { "key": "doc_label", "label": "문서 표기", "type": "text", "placeholder": "Portfolio 2026", "hint": "머리말 · 표지 상단에 표시됩니다." },
+        { "key": "accent", "label": "강조 색상", "type": "color", "hint": "비워 두면 템플릿의 기본 색을 씁니다." }
+      ]
+    },
+    {
+      "title": "연락처",
+      "fields": [
+        { "key": "email", "label": "이메일", "type": "text", "placeholder": "hello@example.com" },
+        { "key": "phone", "label": "전화번호", "type": "text" },
+        { "key": "website", "label": "웹사이트", "type": "url", "placeholder": "https://example.com" },
+        { "key": "location", "label": "지역", "type": "text", "placeholder": "서울" },
+        { "key": "links", "label": "링크", "type": "list", "max": 6, "itemLabel": "label", "fields": [
+          { "key": "label", "label": "이름", "type": "text", "placeholder": "GitHub · Behance · LinkedIn" },
+          { "key": "url", "label": "주소", "type": "url", "placeholder": "https://" }
+        ] }
+      ]
+    },
+    {
+      "title": "소개",
+      "fields": [
+        { "key": "about_title", "label": "소개 제목", "type": "text", "placeholder": "문제를 구조로 바꾸는 사람" },
+        { "key": "about", "label": "자기소개", "type": "richtext", "hint": "3~5문장. **강조** 사용 가능." },
+        { "key": "stats", "label": "숫자로 보는 나", "type": "list", "max": 4, "itemLabel": "label", "hint": "최대 4개 — 표지와 소개에 크게 표시됩니다.", "fields": [
+          { "key": "value", "label": "값", "type": "text", "placeholder": "7년" },
+          { "key": "label", "label": "설명", "type": "text", "placeholder": "프로덕트 디자인 경력" }
+        ] }
+      ]
+    },
+    {
+      "title": "경력",
+      "fields": [
+        { "key": "experience", "label": "경력", "type": "list", "max": 8, "itemLabel": "company", "fields": [
+          { "key": "period", "label": "기간", "type": "text", "placeholder": "2022.03 – 현재" },
+          { "key": "company", "label": "회사 · 조직", "type": "text" },
+          { "key": "role", "label": "역할", "type": "text" },
+          { "key": "summary", "label": "요약", "type": "richtext" }
+        ] }
+      ]
+    },
+    {
+      "title": "역량",
+      "fields": [
+        { "key": "skills", "label": "역량", "type": "list", "max": 6, "itemLabel": "title", "hint": "4개를 권장합니다.", "fields": [
+          { "key": "title", "label": "분야", "type": "text", "placeholder": "UX Research" },
+          { "key": "items", "label": "항목", "type": "lines", "hint": "한 줄에 하나씩" }
+        ] }
+      ]
+    },
+    {
+      "title": "프로젝트",
+      "fields": [
+        { "key": "projects", "label": "프로젝트", "type": "list", "max": 12, "itemLabel": "title", "hint": "대부분의 템플릿에서 프로젝트 하나가 한 페이지입니다.", "fields": [
+          { "key": "title", "label": "제목", "type": "text" },
+          { "key": "subtitle", "label": "부제", "type": "text", "placeholder": "어떤 프로젝트인지 한 줄로" },
+          { "key": "category", "label": "분류", "type": "text", "placeholder": "Platform · Case Study · Campaign" },
+          { "key": "period", "label": "기간", "type": "text" },
+          { "key": "role", "label": "역할 · 형태", "type": "text", "placeholder": "리드 · 4인 팀" },
+          { "key": "image", "label": "대표 이미지", "type": "image", "hint": "가로형(약 16:10) 이미지를 권장합니다." },
+          { "key": "url", "label": "링크", "type": "url" },
+          { "key": "summary", "label": "한 줄 카피", "type": "text", "placeholder": "“7단계를 3단계로.”" },
+          { "key": "description", "label": "설명", "type": "richtext", "hint": "문제 → 해결 → 결과 순서로 3~4문장." },
+          { "key": "metrics", "label": "성과 숫자", "type": "list", "max": 4, "itemLabel": "label", "fields": [
+            { "key": "value", "label": "값", "type": "text", "placeholder": "+18%" },
+            { "key": "label", "label": "설명", "type": "text", "placeholder": "예약 전환율" }
+          ] },
+          { "key": "highlights", "label": "주요 내용", "type": "lines", "hint": "한 줄에 하나씩 · 3개 권장" },
+          { "key": "tags", "label": "태그", "type": "tags", "hint": "쉼표로 구분" }
+        ] }
+      ]
+    },
+    {
+      "title": "학력 · 교육 · 수상",
+      "fields": [
+        { "key": "education", "label": "학력 · 교육 · 수상", "type": "list", "max": 8, "itemLabel": "title", "fields": [
+          { "key": "period", "label": "기간 · 연도", "type": "text" },
+          { "key": "title", "label": "이름", "type": "text" },
+          { "key": "detail", "label": "설명", "type": "text" }
+        ] }
+      ]
+    },
+    {
+      "title": "마무리",
+      "fields": [
+        { "key": "values", "label": "일하는 방식", "type": "list", "max": 4, "itemLabel": "title", "fields": [
+          { "key": "title", "label": "원칙", "type": "text" },
+          { "key": "detail", "label": "설명", "type": "text" }
+        ] },
+        { "key": "closing_title", "label": "마무리 제목", "type": "text", "placeholder": "함께 일하고 싶습니다" },
+        { "key": "closing_message", "label": "마무리 문장", "type": "richtext" },
+        { "key": "copyright", "label": "저작권 표기", "type": "text", "placeholder": "© 2026 홍길동" }
+      ]
+    }
+  ]
+}

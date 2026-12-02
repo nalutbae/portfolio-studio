@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>{{name}} — {{doc_label|Portfolio}}</title>
+<!-- 기본 폰트: Pretendard(본문) · JetBrains Mono(숫자 · 라벨) -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* ── 규칙 1. A4 한 장 = <section class="page">  (넘치면 편집기가 빨간 테두리로 알려 줍니다)
+     ── 규칙 2. 인쇄 여백은 0, 여백은 페이지 안에서 padding으로
+     ── 규칙 3. 색은 변수로 — {{accent|기본색}} 은 사용자가 고른 강조 색 (비우면 기본색) */
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --accent: {{accent|#2563eb}};
+    --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --paper: #ffffff;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "JetBrains Mono", Consolas, monospace;
+  }
+  body { font-family: var(--sans); color: var(--ink); font-size: 9pt; line-height: 1.65; word-break: keep-all;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; counter-reset: pg; }
+  ul { list-style: none; }
+  img { display: block; max-width: 100%; }
+
+  .page { width: 210mm; height: 297mm; padding: 18mm; position: relative; overflow: hidden; background: var(--paper);
+          break-after: page; counter-increment: pg; }
+  .page:last-child { break-after: auto; }
+  .pn { position: absolute; right: 18mm; bottom: 10mm; font: 600 7pt var(--mono); color: var(--muted); }
+  .pn::before { content: counter(pg, decimal-leading-zero); }      /* 페이지 번호 자동 */
+
+  .eyebrow { font: 600 7pt var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 44pt; line-height: 1.1; letter-spacing: -0.04em; margin-top: 4mm; }
+  h2 { font-size: 20pt; letter-spacing: -0.03em; margin-top: 2mm; }
+  .headline { font-size: 16pt; font-weight: 700; margin-top: 10mm; }
+  .headline strong { color: var(--accent); }                        /* **강조** → <strong> */
+  .muted { color: var(--muted); }
+
+  .cover { display: flex; flex-direction: column; }
+  .avatar { width: 50mm; height: 50mm; border-radius: 50%; background: color-mix(in srgb, var(--accent) 12%, #fff); object-fit: contain; margin-top: auto; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 8mm; }
+  .stats b { display: block; font-size: 20pt; }
+
+  .project img { width: 100%; height: 100mm; object-fit: cover; border-radius: 3mm; margin-top: 6mm; }
+  .metrics { display: flex; gap: 8mm; margin-top: 5mm; }
+  .metrics b { display: block; font-size: 18pt; color: var(--accent); }
+  .tags span { display: inline-block; font: 500 6.5pt var(--mono); border: .5pt solid var(--line); border-radius: 99px; padding: .8mm 2mm; margin: 4mm 1mm 0 0; }
+</style>
+</head>
+<body>
+
+<!-- 표지 -->
+<section class="page cover">
+  <p class="eyebrow">{{doc_label|Portfolio}} · {{role}}</p>
+  <h1>{{name}}</h1>
+  <p class="headline">{{headline}}</p>
+  <p class="muted">{{tagline}}</p>
+
+  <!-- 목록이 비어 있지 않을 때만 감싸는 div를 출력하는 패턴: {{#@first}}…{{/@first}} -->
+  {{#stats}}{{#@first}}<div class="stats">{{/@first}}<div><b>{{value}}</b><span class="muted">{{label}}</span></div>{{#@last}}</div>{{/@last}}{{/stats}}
+
+  <!-- 값이 있을 때만 출력 -->
+  {{#avatar}}<img class="avatar" src="{{avatar}}" alt="">{{/avatar}}
+  <span class="pn"></span>
+</section>
+
+<!-- 프로젝트: 하나당 한 페이지 -->
+{{#projects}}
+<section class="page project">
+  <p class="eyebrow">{{@num}} · {{category|Project}}</p>
+  <h2>{{title}}</h2>
+  <p class="muted">{{subtitle}}</p>
+  {{#image}}<img src="{{image}}" alt="{{title}}">{{/image}}
+  <p style="margin-top:6mm">{{description}}</p>
+  {{#metrics}}{{#@first}}<div class="metrics">{{/@first}}<div><b>{{value}}</b><span class="muted">{{label}}</span></div>{{#@last}}</div>{{/@last}}{{/metrics}}
+  {{#highlights}}{{#@first}}<ul style="margin-top:5mm">{{/@first}}<li>— {{.}}</li>{{#@last}}</ul>{{/@last}}{{/highlights}}
+  <div class="tags">{{#tags}}<span>{{.}}</span>{{/tags}}</div>
+  <span class="pn"></span>
+</section>
+{{/projects}}
+
+<!-- 마무리 -->
+<section class="page">
+  <p class="eyebrow">Contact</p>
+  <h2>{{closing_title|감사합니다}}</h2>
+  <p style="margin-top:4mm">{{closing_message}}</p>
+  <ul style="margin-top:10mm">
+    {{#email}}<li>Email · {{email}}</li>{{/email}}
+    {{#website}}<li>Web · {{website_label}}</li>{{/website}}
+    {{#links}}<li>{{label}} · {{url_label}}</li>{{/links}}
+  </ul>
+  <span class="pn"></span>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "_comment": "샘플 문서 목록 — 모든 인물 · 회사 · 수치 · 수상 내역은 가상입니다.",
+  "samples": [
+    { "id": "developer", "file": "developer.json", "title": "백엔드 개발자", "person": "한지우", "role": "Backend · Platform Engineer", "avatar": "samples/assets/dev-avatar.svg" },
+    { "id": "designer", "file": "designer.json", "title": "프로덕트 디자이너", "person": "윤서아", "role": "Product Designer · UX/UI", "avatar": "samples/assets/designer-avatar.svg" },
+    { "id": "marketer", "file": "marketer.json", "title": "그로스 마케터", "person": "최민혁", "role": "Growth · Brand Marketer", "avatar": "samples/assets/marketer-avatar.svg" },
+    { "id": "pm", "file": "pm.json", "title": "프로덕트 매니저", "person": "강유나", "role": "Product Manager", "avatar": "samples/assets/pm-avatar.svg" }
+  ]
+}

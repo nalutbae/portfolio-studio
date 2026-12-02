@@ -1,0 +1,13 @@
+{
+  "id": "classic-resume",
+  "name": "클래식 이력서",
+  "description": "포트폴리오 내용을 1~2쪽 이력서로 정리합니다. 내용 길이에 맞춰 페이지가 자연스럽게 이어지는 문서형 템플릿.",
+  "author": "Portfolio Studio",
+  "version": "1.0.0",
+  "schema": "portfolio@1",
+  "tags": ["이력서", "문서형", "기획", "범용"],
+  "accent": "#0f766e",
+  "layout": "flow",
+  "showcase": "pm",
+  "html": "template.html"
+}

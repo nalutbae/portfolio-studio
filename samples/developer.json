@@ -1,0 +1,129 @@
+{
+  "format": "portfolio-studio/document@1",
+  "name": "샘플 · 백엔드 개발자 한지우",
+  "template": "editorial-dark",
+  "schema": "portfolio@1",
+  "data": {
+    "name": "한지우",
+    "name_en": "Jiwoo Han",
+    "role": "Backend · Platform Engineer",
+    "headline": "트래픽이 몰리는 순간에도\n**흔들리지 않는 시스템**을 만듭니다.",
+    "tagline": "결제·커머스 도메인 9년, 대용량 이벤트 처리와\n개발자 플랫폼을 설계해 온 백엔드 엔지니어",
+    "avatar": "samples/assets/dev-avatar.svg",
+    "doc_label": "Portfolio 2026",
+    "accent": "",
+    "email": "jiwoo.han@example.com",
+    "phone": "010-0000-0000",
+    "website": "https://jiwoo.example.com",
+    "location": "서울",
+    "links": [
+      { "label": "GitHub", "url": "https://example.com/github/jiwoo" },
+      { "label": "Tech Blog", "url": "https://jiwoo.example.com/blog" }
+    ],
+    "about_title": "장애가 나지 않는 구조를 먼저 설계합니다",
+    "about": "결제 승인, 정산, 재고처럼 **숫자 하나가 틀리면 안 되는 시스템**을 9년간 만들어 왔습니다. 기능을 빠르게 붙이는 것보다 실패했을 때 어떻게 복구되는지를 먼저 설계하고, 반복되는 운영 업무는 플랫폼으로 만들어 팀 전체의 속도를 올리는 데 집중합니다.",
+    "stats": [
+      { "value": "9년", "label": "백엔드 경력" },
+      { "value": "1.2억", "label": "월 처리 이벤트" },
+      { "value": "99.98%", "label": "결제 가용성" },
+      { "value": "146", "label": "플랫폼 등록 서비스" }
+    ],
+    "experience": [
+      { "period": "2022.03 – 현재", "company": "페이로드랩스", "role": "Senior Backend Engineer · 정산 플랫폼 리드", "summary": "정산·지급 도메인 리드. 이벤트 기반 정산 엔진 재설계와 사내 개발자 플랫폼 구축을 이끌었습니다." },
+      { "period": "2019.01 – 2022.02", "company": "모아마켓", "role": "Backend Engineer · 주문·재고", "summary": "하루 10만 건 주문을 처리하는 주문·재고 시스템을 운영하고, CDC 기반 실시간 재고 동기화를 도입했습니다." },
+      { "period": "2017.03 – 2018.12", "company": "스테디헬스", "role": "Software Engineer", "summary": "병원 예약 API와 알림 서비스를 개발하며 첫 서비스를 처음부터 끝까지 만들었습니다." }
+    ],
+    "skills": [
+      { "title": "Backend", "items": "Kotlin · Java · Spring Boot\nGo · gRPC\nREST · 이벤트 기반 설계" },
+      { "title": "Data", "items": "PostgreSQL · Redis\nKafka · Debezium (CDC)\nClickHouse" },
+      { "title": "Infra", "items": "AWS · Kubernetes\nTerraform · ArgoCD\nPrometheus · Grafana" },
+      { "title": "Practice", "items": "DDD · 아웃박스 패턴\n관측성 · SLO 운영\n장애 회고 문화" }
+    ],
+    "projects": [
+      {
+        "title": "정산 플랫폼 재설계",
+        "subtitle": "하루 걸리던 가맹점 정산을 15분으로",
+        "category": "Platform Architecture",
+        "period": "2023.04 – 2024.02",
+        "role": "테크 리드 · 5인 팀",
+        "image": "samples/assets/dev-settlement.svg",
+        "url": "https://jiwoo.example.com/settlement",
+        "summary": "“정산은 배치가 아니라 이벤트다.”",
+        "description": "야간 배치로 돌던 정산을 **Kafka 이벤트 파이프라인**으로 전환했습니다. 결제·환불·수수료 이벤트를 멱등하게 처리하는 정산 엔진과 아웃박스 패턴으로 누락과 중복을 구조적으로 막고, 정산 결과는 원장과 리포트 저장소로 동시에 흘려보냈습니다.",
+        "metrics": [
+          { "value": "15분", "label": "정산 소요 (기존 D+1)" },
+          { "value": "−72%", "label": "정산 오류" },
+          { "value": "1.2억", "label": "월 처리 이벤트" }
+        ],
+        "highlights": "결제 · 환불 · 수수료 이벤트를 하나의 정산 엔진으로 통합\n멱등 컨슈머 + 아웃박스로 exactly-once에 가까운 처리\n정산 지연 모니터링 대시보드와 자동 재처리",
+        "tags": "Kotlin, Spring Boot, Kafka, PostgreSQL, ClickHouse"
+      },
+      {
+        "title": "실시간 재고 동기화",
+        "subtitle": "품절 상품이 팔리는 문제를 없애다",
+        "category": "Data Pipeline",
+        "period": "2020.06 – 2021.01",
+        "role": "백엔드 개발 · 3인 팀",
+        "image": "samples/assets/dev-inventory.svg",
+        "url": "",
+        "summary": "“재고는 0.3초 안에 모든 채널로.”",
+        "description": "창고 시스템과 쇼핑몰 재고가 5분 주기로만 맞춰져 품절 후 주문이 반복됐습니다. **CDC(Debezium)로 재고 변경을 이벤트화**하고, 채널별 소비자가 즉시 반영하도록 바꿔 재고 반영 지연을 0.3초로 줄였습니다.",
+        "metrics": [
+          { "value": "0.3초", "label": "재고 반영 지연" },
+          { "value": "−91%", "label": "품절 후 주문" }
+        ],
+        "highlights": "DB 변경 로그 기반 이벤트 발행 — 기존 코드 수정 최소화\n창고별 지연 모니터링과 알림\n장애 시 스냅샷 재동기화 도구",
+        "tags": "Java, Debezium, Kafka, Redis, AWS"
+      },
+      {
+        "title": "사내 개발자 플랫폼 Runway",
+        "subtitle": "새 서비스를 만드는 데 1주일 → 1일",
+        "category": "Developer Experience",
+        "period": "2024.03 – 2025.06",
+        "role": "기획 · 리드 개발",
+        "image": "samples/assets/dev-platform.svg",
+        "url": "https://jiwoo.example.com/runway",
+        "summary": "“좋은 기본값이 가장 좋은 문서다.”",
+        "description": "팀마다 다른 배포 방식과 설정 때문에 신규 서비스 셋업에 일주일이 걸렸습니다. 서비스 템플릿, 배포 파이프라인, 비용·소유자 정보를 하나로 묶은 **서비스 카탈로그 Runway**를 만들어 누구나 같은 방식으로 서비스를 만들고 배포하게 했습니다.",
+        "metrics": [
+          { "value": "3분", "label": "평균 배포 시간" },
+          { "value": "146", "label": "등록 서비스" },
+          { "value": "1일", "label": "신규 서비스 온보딩" }
+        ],
+        "highlights": "Spring · Go 서비스 템플릿과 표준 CI/CD\n서비스 소유자 · 비용 · 의존성 카탈로그\n사내 개발자 만족도 조사 4.6 / 5",
+        "tags": "Go, Kubernetes, ArgoCD, Terraform, React"
+      },
+      {
+        "title": "kafkalens",
+        "subtitle": "Kafka 컨슈머 상태를 한 줄로 보는 오픈소스 CLI",
+        "category": "Open Source",
+        "period": "2022 – 현재",
+        "role": "메인테이너",
+        "image": "samples/assets/dev-oss.svg",
+        "url": "https://example.com/github/jiwoo/kafkalens",
+        "summary": "“새벽 장애 대응을 위한 도구.”",
+        "description": "장애 대응 중 컨슈머 lag을 확인하려고 매번 여러 도구를 오가던 불편에서 출발했습니다. 그룹별 lag, 처리량, 메시지 tail을 **터미널 한 화면**에서 확인할 수 있게 만들었고, 지금은 여러 회사의 운영 도구로 쓰이고 있습니다.",
+        "metrics": [
+          { "value": "1.2k", "label": "GitHub stars" },
+          { "value": "38", "label": "컨트리뷰터" }
+        ],
+        "highlights": "Go 단일 바이너리 · Homebrew 배포\nJSON 출력으로 다른 도구와 연결\n월 1회 정기 릴리스",
+        "tags": "Go, Kafka, CLI, Open Source"
+      }
+    ],
+    "education": [
+      { "period": "2013 – 2017", "title": "가람대학교 컴퓨터공학과", "detail": "학사" },
+      { "period": "2023", "title": "클라우드 아키텍처 전문가 과정 수료", "detail": "분산 시스템 설계 · 비용 최적화" },
+      { "period": "2021", "title": "사내 해커톤 대상", "detail": "장애 자동 진단 봇" }
+    ],
+    "values": [
+      { "title": "측정할 수 없으면 개선할 수 없다", "detail": "모든 개선은 지표 정의에서 시작합니다." },
+      { "title": "장애는 사람이 아니라 구조의 문제", "detail": "비난 없는 회고로 같은 장애를 두 번 겪지 않습니다." },
+      { "title": "문서는 코드와 함께 배포한다", "detail": "설계 결정은 ADR로 남겨 다음 사람을 돕습니다." },
+      { "title": "플랫폼은 제품이다", "detail": "사내 개발자도 사용자처럼 인터뷰하고 개선합니다." }
+    ],
+    "closing_title": "함께 만들 다음 시스템을 기다립니다",
+    "closing_message": "안정적인 결제·정산 시스템과 개발자 경험을 함께 고민할 팀을 찾고 있습니다.",
+    "copyright": "© 2026 한지우 · 샘플 데이터 (가상 인물)"
+  }
+}

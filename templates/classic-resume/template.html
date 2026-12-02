@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>{{name}} — 이력서</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* 흐르는 문서형 템플릿 — 고정 높이 .page 대신 .sheet 하나에 내용이 이어지고, 인쇄할 때 브라우저가 페이지를 나눕니다. */
+  @page { size: A4; margin: 15mm 16mm 14mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --accent: {{accent|#0f766e}};
+    --ink: #15181d; --ink-2: #353a43; --mute: #6b717c; --line: #e3e5e8;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "JetBrains Mono", "Pretendard", Consolas, monospace;
+  }
+  body { font-family: var(--sans); color: var(--ink); font-size: 9pt; line-height: 1.62; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  @media screen {
+    html { background: #d7d9de; }
+    body { padding: 24px 0; }
+    .sheet { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 15mm 16mm 14mm; background: #fff; box-shadow: 0 8px 28px rgba(15,20,30,.18); }
+  }
+  header { display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: center; padding-bottom: 6mm; border-bottom: 2pt solid var(--ink); }
+  header h1 { font-size: 30pt; font-weight: 800; letter-spacing: -0.05em; line-height: 1.1; }
+  header h1 small { font: 500 9pt/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--mute); margin-left: 3mm; }
+  .role { font-size: 11pt; font-weight: 700; color: var(--accent); margin-top: 1.6mm; letter-spacing: -0.02em; }
+  .tagline { font-size: 8.8pt; color: var(--ink-2); margin-top: 2mm; }
+  .contact { display: flex; flex-wrap: wrap; gap: 1mm 5mm; margin-top: 3.4mm; font-size: 7.8pt; color: var(--ink-2); }
+  .contact span b { font: 600 6pt/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-right: 1.6mm; }
+  .avatar { width: 30mm; height: 30mm; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, #fff); overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
+
+  section { margin-top: 7mm; }
+  h2 { display: flex; align-items: center; gap: 3mm; font: 700 7.4pt/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 3.2mm; break-after: avoid; }
+  h2::after { content: ""; flex: 1; height: .6pt; background: var(--line); }
+  .about { font-size: 9.2pt; line-height: 1.8; color: var(--ink-2); }
+  .about strong { color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4mm; }
+  .stats div { border-left: 2pt solid var(--accent); padding-left: 3mm; }
+  .stats b { display: block; font-size: 15pt; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+  .stats span { font-size: 7pt; color: var(--mute); }
+
+  .entry { display: grid; grid-template-columns: 34mm 1fr; gap: 5mm; padding: 3mm 0; border-top: .5pt solid var(--line); break-inside: avoid; }
+  .entry:first-of-type { border-top: none; padding-top: 0; }
+  .when { font: 600 7pt/1.7 var(--mono); color: var(--mute); }
+  .entry h3 { font-size: 10.4pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .entry h3 em { font-style: normal; font-size: 8.4pt; font-weight: 600; color: var(--accent); margin-left: 2mm; }
+  .entry p { font-size: 8.4pt; color: var(--ink-2); margin-top: 1mm; }
+  .entry p strong { color: var(--ink); }
+  .entry .sub { font-size: 8.2pt; color: var(--mute); margin-top: .4mm; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 1.6mm 5mm; margin-top: 1.8mm; font-size: 7.8pt; color: var(--ink-2); }
+  .metrics b { color: var(--accent); font-size: 9pt; font-weight: 800; margin-right: 1mm; }
+  .pts { margin-top: 1.6mm; }
+  .pts li { position: relative; padding-left: 3.4mm; font-size: 8pt; color: var(--ink-2); }
+  .pts li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.4mm; height: 1.4mm; border-radius: 50%; background: var(--accent); }
+  .tags { margin-top: 1.8mm; font: 500 6.6pt/1.7 var(--mono); color: var(--mute); }
+  .tags span + span::before { content: " · "; }
+
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3mm 8mm; }
+  .skills div { break-inside: avoid; }
+  .skills h3 { font-size: 9pt; font-weight: 800; }
+  .skills p { font-size: 8pt; color: var(--ink-2); margin-top: .6mm; }
+  .skills p span + span::before { content: " · "; color: var(--mute); }
+  .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4mm 8mm; }
+  .values div { break-inside: avoid; }
+  .values b { font-size: 8.8pt; }
+  .values p { font-size: 7.8pt; color: var(--mute); }
+  footer { margin-top: 9mm; padding-top: 3mm; border-top: .5pt solid var(--line); display: flex; justify-content: space-between; font: 500 6.4pt/1 var(--mono); letter-spacing: .08em; color: var(--mute); }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <div>
+      <h1>{{name}}{{#name_en}}<small>{{name_en}}</small>{{/name_en}}</h1>
+      <p class="role">{{role}}</p>
+      <p class="tagline">{{tagline}}</p>
+      <div class="contact">
+        {{#email}}<span><b>Email</b>{{email}}</span>{{/email}}
+        {{#phone}}<span><b>Phone</b>{{phone}}</span>{{/phone}}
+        {{#website}}<span><b>Web</b>{{website_label}}</span>{{/website}}
+        {{#links}}<span><b>{{label}}</b>{{url_label}}</span>{{/links}}
+        {{#location}}<span><b>Location</b>{{location}}</span>{{/location}}
+      </div>
+    </div>
+    {{#avatar}}<div class="avatar"><img src="{{avatar}}" alt="{{name}}"></div>{{/avatar}}
+  </header>
+
+  <section>
+    <h2>{{about_title|소개}}</h2>
+    <p class="about">{{about}}</p>
+    {{#stats}}{{#@first}}<div class="stats">{{/@first}}<div><b>{{value}}</b><span>{{label}}</span></div>{{#@last}}</div>{{/@last}}{{/stats}}
+  </section>
+
+  {{#experience}}{{#@first}}<section><h2>경력</h2>{{/@first}}
+    <div class="entry"><span class="when">{{period}}</span><div><h3>{{company}}<em>{{role}}</em></h3><p>{{summary}}</p></div></div>
+  {{#@last}}</section>{{/@last}}{{/experience}}
+
+  {{#projects}}{{#@first}}<section><h2>주요 프로젝트</h2>{{/@first}}
+    <div class="entry">
+      <span class="when">{{period}}{{#role}}<br>{{role}}{{/role}}</span>
+      <div>
+        <h3>{{title}}</h3>
+        {{#subtitle}}<p class="sub">{{subtitle}}</p>{{/subtitle}}
+        <p>{{description}}</p>
+        {{#metrics}}{{#@first}}<div class="metrics">{{/@first}}<span><b>{{value}}</b>{{label}}</span>{{#@last}}</div>{{/@last}}{{/metrics}}
+        {{#highlights}}{{#@first}}<ul class="pts">{{/@first}}<li>{{.}}</li>{{#@last}}</ul>{{/@last}}{{/highlights}}
+        {{#tags}}{{#@first}}<p class="tags">{{/@first}}<span>{{.}}</span>{{#@last}}</p>{{/@last}}{{/tags}}
+      </div>
+    </div>
+  {{#@last}}</section>{{/@last}}{{/projects}}
+
+  {{#skills}}{{#@first}}<section><h2>역량</h2><div class="skills">{{/@first}}
+    <div><h3>{{title}}</h3><p>{{#items}}<span>{{.}}</span>{{/items}}</p></div>
+  {{#@last}}</div></section>{{/@last}}{{/skills}}
+
+  {{#education}}{{#@first}}<section><h2>학력 · 교육 · 수상</h2>{{/@first}}
+    <div class="entry"><span class="when">{{period}}</span><div><h3>{{title}}{{#detail}}<em>{{detail}}</em>{{/detail}}</h3></div></div>
+  {{#@last}}</section>{{/@last}}{{/education}}
+
+  {{#values}}{{#@first}}<section><h2>일하는 방식</h2><div class="values">{{/@first}}
+    <div><b>{{title}}</b><p>{{detail}}</p></div>
+  {{#@last}}</div></section>{{/@last}}{{/values}}
+
+  <footer><span>{{copyright}}</span><span>{{closing_message}}</span></footer>
+</main>
+</body>
+</html>

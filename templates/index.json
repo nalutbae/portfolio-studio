@@ -1,0 +1,4 @@
+{
+  "_comment": "내장 템플릿 목록 — 폴더 이름(templates/<id>/template.json). 순서대로 갤러리에 표시됩니다.",
+  "templates": ["editorial-dark", "bento-cards", "swiss-grid", "classic-resume"]
+}

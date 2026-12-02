@@ -1,0 +1,129 @@
+{
+  "format": "portfolio-studio/document@1",
+  "name": "샘플 · 그로스 마케터 최민혁",
+  "template": "swiss-grid",
+  "schema": "portfolio@1",
+  "data": {
+    "name": "최민혁",
+    "name_en": "Minhyuk Choi",
+    "role": "Growth · Brand Marketer",
+    "headline": "브랜드의 이야기를\n**숫자로 증명**합니다.",
+    "tagline": "D2C·구독 서비스에서 퍼포먼스, CRM, 브랜드 캠페인을\n하나의 성장 루프로 엮어 온 마케터",
+    "avatar": "samples/assets/marketer-avatar.svg",
+    "doc_label": "Portfolio 2026",
+    "accent": "",
+    "email": "minhyuk.choi@example.com",
+    "phone": "010-0000-0000",
+    "website": "https://minhyuk.example.com",
+    "location": "서울",
+    "links": [
+      { "label": "LinkedIn", "url": "https://example.com/in/minhyuk" },
+      { "label": "Newsletter", "url": "https://minhyuk.example.com/letter" }
+    ],
+    "about_title": "감이 아니라 실험으로 성장합니다",
+    "about": "광고대행사에서 브랜드 캠페인을, 스타트업에서 퍼포먼스와 CRM을 맡으며 8년을 보냈습니다. **획득 → 활성 → 재구매**를 하나의 루프로 보고, 채널마다 가설을 세워 작게 실험하고 빠르게 키우는 방식으로 일합니다.",
+    "stats": [
+      { "value": "8년", "label": "마케팅 경력" },
+      { "value": "410%", "label": "ROAS (연간)" },
+      { "value": "32만", "label": "신규 회원 획득" },
+      { "value": "4.2억", "label": "연간 광고 예산 운영" }
+    ],
+    "experience": [
+      { "period": "2022.01 – 현재", "company": "그린보틀", "role": "Growth Marketing Lead", "summary": "D2C 음료 브랜드의 퍼포먼스·CRM·런칭 캠페인 총괄. 4인 마케팅 팀 리드." },
+      { "period": "2019.03 – 2021.12", "company": "하루독서", "role": "Performance Marketer", "summary": "독서 구독 앱의 유료 전환과 커뮤니티 기반 리텐션 프로그램을 담당했습니다." },
+      { "period": "2018.01 – 2019.02", "company": "브랜드랩 오름", "role": "Account Executive", "summary": "광고대행사에서 식음료·뷰티 브랜드 캠페인 기획과 집행을 맡았습니다." }
+    ],
+    "skills": [
+      { "title": "Performance", "items": "메타 · 구글 · 검색 광고\n어트리뷰션 · 예산 최적화\n크리에이티브 테스트" },
+      { "title": "CRM", "items": "세그먼트 설계\n자동화 시나리오\nA/B 테스트" },
+      { "title": "Brand", "items": "캠페인 기획 · 카피라이팅\n인플루언서 협업\n커뮤니티 운영" },
+      { "title": "Data", "items": "GA4 · Amplitude\nSQL · Looker Studio\n코호트 분석" }
+    ],
+    "projects": [
+      {
+        "title": "‘한 병의 휴식’ 런칭 캠페인",
+        "subtitle": "허브 스파클링 신제품을 한 달 만에 주력 상품으로",
+        "category": "Brand Campaign",
+        "period": "2024.04 – 2024.06",
+        "role": "캠페인 총괄 · 외부 파트너 3곳",
+        "image": "samples/assets/mkt-launch.svg",
+        "url": "https://minhyuk.example.com/rest",
+        "summary": "“하루 중 가장 조용한 10분.”",
+        "description": "‘건강 음료’가 아니라 **‘쉬는 시간의 의식’**으로 포지셔닝했습니다. 직장인 인터뷰에서 나온 오후 3시의 피로를 콘셉트로, 오피스 샘플링·숏폼·리뷰 이벤트를 2주 간격으로 이어 붙여 런칭 첫 달 목표의 2.3배를 판매했습니다.",
+        "metrics": [
+          { "value": "2.3배", "label": "목표 대비 초기 판매" },
+          { "value": "1,200만", "label": "캠페인 노출" },
+          { "value": "38%", "label": "첫 구매 고객 재구매율" }
+        ],
+        "highlights": "직장인 인터뷰 20회로 콘셉트 도출\n오피스 샘플링 120곳 · 숏폼 크리에이터 15명\n리뷰 이벤트로 UGC 4,000건 확보",
+        "tags": "Campaign, Branding, Short-form, Sampling"
+      },
+      {
+        "title": "퍼포먼스 구조 개편",
+        "subtitle": "같은 예산으로 두 배 넘는 매출",
+        "category": "Performance Marketing",
+        "period": "2022.03 – 2023.02",
+        "role": "기획 · 운영",
+        "image": "samples/assets/mkt-performance.svg",
+        "url": "",
+        "summary": "“채널이 아니라 고객 여정으로 예산을 나눈다.”",
+        "description": "채널별로 흩어진 캠페인을 **신규·재방문·재구매 여정 단계**로 다시 묶고, 크리에이티브를 주 단위로 테스트하는 구조를 만들었습니다. 어트리뷰션 기준을 정리해 성과가 낮은 캠페인을 빠르게 끄고 잘 되는 소재에 예산을 몰았습니다.",
+        "metrics": [
+          { "value": "410%", "label": "ROAS (기존 180%)" },
+          { "value": "−46%", "label": "고객 획득 비용" }
+        ],
+        "highlights": "여정 단계별 캠페인 구조 재설계\n주간 크리에이티브 테스트 120건\n어트리뷰션 · 예산 배분 대시보드",
+        "tags": "Meta Ads, Google Ads, GA4, Looker Studio"
+      },
+      {
+        "title": "CRM 리텐션 자동화",
+        "subtitle": "휴면 고객을 다시 단골로",
+        "category": "CRM",
+        "period": "2023.03 – 2023.09",
+        "role": "CRM 설계 · 데이터 분석",
+        "image": "samples/assets/mkt-crm.svg",
+        "url": "",
+        "summary": "“보낼 때가 아니라, 필요할 때 보낸다.”",
+        "description": "구매 주기를 분석해 **21일 무구매 시점**을 이탈 신호로 정의했습니다. 리필 쿠폰과 신제품 샘플 두 가지 시나리오를 자동화해 비교하고, 반응에 따라 다음 메시지를 바꾸는 분기형 CRM을 만들었습니다.",
+        "metrics": [
+          { "value": "−27%", "label": "고객 이탈률" },
+          { "value": "1.9배", "label": "휴면 고객 복귀" }
+        ],
+        "highlights": "구매 주기 코호트 분석\n시나리오 A/B 자동화\n메시지 피로도 관리 규칙",
+        "tags": "CRM, Segmentation, Automation, SQL"
+      },
+      {
+        "title": "30일 독서 챌린지",
+        "subtitle": "앱 안에 만든 독서 커뮤니티",
+        "category": "Community",
+        "period": "2020.09 – 2021.06",
+        "role": "기획 · 운영",
+        "image": "samples/assets/mkt-community.svg",
+        "url": "",
+        "summary": "“혼자 읽으면 3일, 같이 읽으면 30일.”",
+        "description": "구독자의 절반이 첫 달에 해지했습니다. **함께 읽는 경험**이 습관을 만든다는 가설로 30일 챌린지와 완독 인증을 만들었고, 참여자의 유료 유지율이 비참여자보다 크게 높아져 핵심 리텐션 프로그램이 되었습니다.",
+        "metrics": [
+          { "value": "5만", "label": "누적 참여자" },
+          { "value": "1.8만", "label": "완독 인증 게시물" },
+          { "value": "+24%p", "label": "참여자 유료 유지율" }
+        ],
+        "highlights": "챌린지 · 인증 · 랭킹 기능 기획\n작가 라이브 북토크 월 2회\n참여자 인터뷰로 시즌별 개선",
+        "tags": "Community, Retention, Content"
+      }
+    ],
+    "education": [
+      { "period": "2011 – 2017", "title": "누리대학교 경영학과", "detail": "학사 · 마케팅 전공" },
+      { "period": "2022", "title": "데이터 마케팅 실무 과정 수료", "detail": "SQL · 코호트 분석" },
+      { "period": "2024", "title": "올해의 D2C 캠페인 우수상", "detail": "‘한 병의 휴식’ 런칭" }
+    ],
+    "values": [
+      { "title": "작게 실험하고 크게 키운다", "detail": "모든 아이디어는 가설과 측정 지표로 시작합니다." },
+      { "title": "고객의 언어로 말한다", "detail": "카피는 인터뷰 기록에서 찾습니다." },
+      { "title": "브랜드와 퍼포먼스는 하나", "detail": "단기 성과가 브랜드를 해치지 않게 설계합니다." },
+      { "title": "숫자는 팀과 함께 본다", "detail": "대시보드는 모두가 보는 곳에 둡니다." }
+    ],
+    "closing_title": "다음 성장 곡선을 함께 그려요",
+    "closing_message": "브랜드와 데이터가 함께 가는 마케팅을 고민하는 팀과 이야기하고 싶습니다.",
+    "copyright": "© 2026 최민혁 · 샘플 데이터 (가상 인물)"
+  }
+}
