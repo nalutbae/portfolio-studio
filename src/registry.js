@@ -1,6 +1,6 @@
-// 템플릿 · 스키마 · 샘플 불러오기. 내장 템플릿은 정적 파일(templates/), 내 템플릿은 IndexedDB.
+// 템플릿 · 스키마 · 샘플 불러오기. 내장 템플릿은 정적 파일(templates/), 내 템플릿은 내 계정 또는 이 브라우저(repo.js).
 import { schemaFields } from './engine.js';
-import * as store from './store.js';
+import * as repo from './repo.js';
 
 const cache = new Map();
 async function fetchJSON(url) {
@@ -25,7 +25,7 @@ export async function builtinTemplates() {
 }
 
 export async function userTemplates() {
-  return (await store.templates.all()).sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+  return (await repo.templates.all()).sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
 }
 
 export async function allTemplates() {
@@ -37,7 +37,7 @@ export async function allTemplates() {
 export async function getTemplate(id) {
   const builtin = (await builtinTemplates()).find((t) => t.id === id);
   if (builtin) return { ...builtin, html: await fetchText(`templates/${id}/${builtin.html}`) };
-  const user = await store.templates.get(id);
+  const user = await repo.templates.get(id);
   if (user) return user;
   throw new Error(`템플릿을 찾을 수 없습니다: ${id}`);
 }

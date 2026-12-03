@@ -66,9 +66,23 @@ export function toast(message, kind = 'info', ms = 2600) {
 }
 
 // ── 모달 ──
+const openModals = new Set();
+
+/** 화면을 옮길 때 열린 모달을 모두 닫기 */
+export function closeAllModals() { [...openModals].forEach((close) => close()); }
+
 export function modal({ title, body, actions = [], wide = false, onClose } = {}) {
-  const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); onClose?.(); };
-  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    openModals.delete(close);
+    overlay.remove();
+    document.removeEventListener('keydown', onKey);
+    onClose?.();
+  };
+  // 모달 위에 모달이 뜬 경우 Esc는 맨 위 것만 닫음
+  const onKey = (e) => { if (e.key === 'Escape' && overlay === [...document.querySelectorAll('.overlay')].pop()) close(); };
   const footer = actions.length
     ? h('footer', {}, actions.map((a) => h('button', {
       class: `btn ${a.primary ? 'primary' : ''} ${a.danger ? 'danger' : ''}`,
@@ -82,6 +96,7 @@ export function modal({ title, body, actions = [], wide = false, onClose } = {})
       footer));
   document.addEventListener('keydown', onKey);
   document.body.append(overlay);
+  openModals.add(close);
   overlay.querySelector('button.primary, input, textarea, select')?.focus();
   return { close, el: overlay };
 }

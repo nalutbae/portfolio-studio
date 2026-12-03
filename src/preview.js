@@ -27,8 +27,9 @@ export class Preview {
     await new Promise((resolve) => { this.frame.onload = resolve; this.frame.srcdoc = html; });
     if (seq !== this.seq || !this.doc) return [];
     await Promise.race([this.doc.fonts?.ready, new Promise((r) => setTimeout(r, 1500))]);
+    if (seq !== this.seq || !this.doc) return []; // 기다리는 사이 다른 내용이 들어왔거나 미리보기가 닫힘
     await Promise.all([...this.doc.images].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
-    if (seq !== this.seq) return [];
+    if (seq !== this.seq || !this.doc) return [];
     this.fit();
     if (this.doc.scrollingElement) this.doc.scrollingElement.scrollTop = y;
     return this.checkOverflow();
@@ -75,5 +76,5 @@ export class Preview {
     marked.forEach((p) => p.classList.add('ps-overflow'));
   }
 
-  destroy() { this.ro?.disconnect(); this.frame.remove(); }
+  destroy() { this.seq++; this.ro?.disconnect(); this.frame.remove(); }
 }
